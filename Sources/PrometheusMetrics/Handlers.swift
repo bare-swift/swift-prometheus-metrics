@@ -50,3 +50,33 @@ final class PromFloatingPointCounter: FloatingPointCounterHandler, @unchecked Se
         // No-op (see PromCounter.reset()).
     }
 }
+
+/// `RecorderHandler` (aggregate=true) backed by a Prometheus `Histogram`.
+final class PromHistogramRecorder: RecorderHandler, @unchecked Sendable {
+    private let instance: Histogram?
+
+    init(_ instance: Histogram?) { self.instance = instance }
+
+    func record(_ value: Int64) {
+        instance?.observe(Double(value))
+    }
+
+    func record(_ value: Double) {
+        instance?.observe(value)
+    }
+}
+
+/// `RecorderHandler` (aggregate=false) backed by a Prometheus `Gauge` (last-value-wins).
+final class PromGaugeRecorder: RecorderHandler, @unchecked Sendable {
+    private let instance: Gauge?
+
+    init(_ instance: Gauge?) { self.instance = instance }
+
+    func record(_ value: Int64) {
+        instance?.set(Double(value))
+    }
+
+    func record(_ value: Double) {
+        instance?.set(value)
+    }
+}

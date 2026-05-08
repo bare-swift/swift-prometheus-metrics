@@ -167,7 +167,17 @@ public final class PrometheusMetricsFactory: MetricsFactory, @unchecked Sendable
     public func makeRecorder(
         label: String, dimensions: [(String, String)], aggregate: Bool
     ) -> RecorderHandler {
-        fatalError("Implemented in Task 9")
+        if aggregate {
+            let instance = resolveHistogram(
+                label: label,
+                dimensions: dimensions,
+                buckets: configuration.defaultHistogramBuckets
+            )
+            return PromHistogramRecorder(instance)
+        } else {
+            let instance = resolveGauge(label: label, dimensions: dimensions)
+            return PromGaugeRecorder(instance)
+        }
     }
     public func destroyRecorder(_ handler: RecorderHandler) {}
 
