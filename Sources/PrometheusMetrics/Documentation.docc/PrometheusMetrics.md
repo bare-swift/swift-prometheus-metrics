@@ -1,9 +1,10 @@
 # ``PrometheusMetrics``
 
-[swift-metrics](https://github.com/apple/swift-metrics) backend that routes
-to swift-prometheus — Sendable, bootstrap-friendly.
+swift-metrics backend that routes to swift-prometheus — Sendable, bootstrap-friendly.
 
 ## Overview
+
+`swift-prometheus-metrics` implements [Apple's swift-metrics](https://github.com/apple/swift-metrics) `MetricsFactory` protocol on top of swift-prometheus.
 
 Bootstrap once at startup with a `MetricsRegistry` from swift-prometheus,
 then use the standard swift-metrics types throughout your code:
