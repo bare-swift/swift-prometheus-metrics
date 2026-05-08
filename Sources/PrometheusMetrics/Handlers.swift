@@ -33,3 +33,20 @@ final class PromCounter: CounterHandler, @unchecked Sendable {
         // would break consumer query systems.
     }
 }
+
+/// `FloatingPointCounterHandler` backed by a Prometheus `Counter`.
+final class PromFloatingPointCounter: FloatingPointCounterHandler, @unchecked Sendable {
+    private let instance: Counter?
+
+    init(_ instance: Counter?) { self.instance = instance }
+
+    func increment(by amount: Double) {
+        guard let instance else { return }
+        guard amount >= 0 else { return }
+        try? instance.inc(by: amount)
+    }
+
+    func reset() {
+        // No-op (see PromCounter.reset()).
+    }
+}

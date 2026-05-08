@@ -159,7 +159,8 @@ public final class PrometheusMetricsFactory: MetricsFactory, @unchecked Sendable
     public func makeFloatingPointCounter(
         label: String, dimensions: [(String, String)]
     ) -> FloatingPointCounterHandler {
-        fatalError("Implemented in Task 8")
+        let instance = resolveCounter(label: label, dimensions: dimensions)
+        return PromFloatingPointCounter(instance)
     }
     public func destroyFloatingPointCounter(_ handler: FloatingPointCounterHandler) {}
 
