@@ -80,3 +80,26 @@ final class PromGaugeRecorder: RecorderHandler, @unchecked Sendable {
         instance?.set(value)
     }
 }
+
+/// `MeterHandler` backed by a Prometheus `Gauge`.
+final class PromMeter: MeterHandler, @unchecked Sendable {
+    private let instance: Gauge?
+
+    init(_ instance: Gauge?) { self.instance = instance }
+
+    func set(_ value: Int64) {
+        instance?.set(Double(value))
+    }
+
+    func set(_ value: Double) {
+        instance?.set(value)
+    }
+
+    func increment(by amount: Double) {
+        instance?.inc(by: amount)
+    }
+
+    func decrement(by amount: Double) {
+        instance?.dec(by: amount)
+    }
+}

@@ -184,7 +184,8 @@ public final class PrometheusMetricsFactory: MetricsFactory, @unchecked Sendable
     public func makeMeter(
         label: String, dimensions: [(String, String)]
     ) -> MeterHandler {
-        fatalError("Implemented in Task 10")
+        let instance = resolveGauge(label: label, dimensions: dimensions)
+        return PromMeter(instance)
     }
     public func destroyMeter(_ handler: MeterHandler) {}
 
