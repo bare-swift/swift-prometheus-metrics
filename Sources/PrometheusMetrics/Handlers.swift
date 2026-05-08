@@ -103,3 +103,22 @@ final class PromMeter: MeterHandler, @unchecked Sendable {
         instance?.dec(by: amount)
     }
 }
+
+/// `TimerHandler` backed by a Prometheus `Histogram` (seconds-shaped buckets).
+final class PromTimer: TimerHandler, @unchecked Sendable {
+    private let instance: Histogram?
+
+    init(_ instance: Histogram?) { self.instance = instance }
+
+    func recordNanoseconds(_ duration: Int64) {
+        guard let instance else { return }
+        // Prometheus best practice: time in seconds.
+        let seconds: Double = Double(duration) / 1_000_000_000.0
+        instance.observe(seconds)
+    }
+
+    func preferDisplayUnit(_ unit: TimeUnit) {
+        // No-op: storage is always seconds. The display-unit hint is for
+        // downstream dashboards/consumers and has no effect on encoded data.
+    }
+}

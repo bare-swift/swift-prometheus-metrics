@@ -192,7 +192,12 @@ public final class PrometheusMetricsFactory: MetricsFactory, @unchecked Sendable
     public func makeTimer(
         label: String, dimensions: [(String, String)]
     ) -> TimerHandler {
-        fatalError("Implemented in Task 11")
+        let instance = resolveHistogram(
+            label: label,
+            dimensions: dimensions,
+            buckets: configuration.defaultTimerBuckets
+        )
+        return PromTimer(instance)
     }
     public func destroyTimer(_ handler: TimerHandler) {}
 }
